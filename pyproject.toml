@@ -1,0 +1,92 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.backends.legacy:build"
+
+[project]
+name = "nanonlp"
+version = "0.1.0"
+description = "Hardware-aware on-device optimization wrapper for HuggingFace transformers"
+readme = "README.md"
+license = { text = "Apache-2.0" }
+authors = [{ name = "NanoNLP Contributors" }]
+keywords = ["nlp", "transformers", "quantization", "mobile", "edge", "tinyml", "mxfp4", "coreml", "litert"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+requires-python = ">=3.9"
+dependencies = [
+    "torch>=2.0.0",
+    "transformers>=4.35.0",
+    "numpy>=1.24.0",
+    "datasets>=2.14.0",
+    "tqdm>=4.65.0",
+    "psutil>=5.9.0",
+    "rich>=13.0.0",
+    "pydantic>=2.0.0",
+    "safetensors>=0.4.0",
+]
+
+[project.optional-dependencies]
+coreml = [
+    "coremltools>=7.0",
+]
+litert = [
+    "ai-edge-torch>=0.2.0",
+]
+onnx = [
+    "onnx>=1.14.0",
+    "onnxruntime>=1.16.0",
+]
+qualcomm = [
+    "qai-hub>=0.10.0",
+]
+dev = [
+    "pytest>=7.4.0",
+    "pytest-cov>=4.1.0",
+    "black>=23.0.0",
+    "ruff>=0.1.0",
+    "mypy>=1.5.0",
+]
+all = [
+    "nanonlp[coreml,litert,onnx,qualcomm]",
+]
+
+[project.urls]
+Homepage = "https://github.com/nanonlp/nanonlp"
+Documentation = "https://nanonlp.readthedocs.io"
+Repository = "https://github.com/nanonlp/nanonlp"
+Issues = "https://github.com/nanonlp/nanonlp/issues"
+
+[project.scripts]
+nanonlp = "nanonlp.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["nanonlp*"]
+
+[tool.black]
+line-length = 100
+target-version = ["py39", "py310", "py311", "py312"]
+
+[tool.ruff]
+line-length = 100
+select = ["E", "F", "I", "N", "W"]
+
+[tool.mypy]
+python_version = "3.9"
+warn_return_any = true
+warn_unused_configs = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v --cov=nanonlp --cov-report=term-missing"
